@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityPulse AI - Officer Directory</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>🏛️ Government Officer Directory</h1>
+        <p>CityPulse AI – Public Service Contact Center</p>
+    </div>
+
+    <a href="/" style="color:white;">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <section class="panel">
+        <h2>📍 Find Your Area</h2>
+
+        <p id="areaStatus">
+            Select your current location to identify your area.
+        </p>
+
+        <button onclick="findArea()">Detect My Area</button>
+    </section>
+
+    <section class="panel">
+        <h2>🏢 Area Information</h2>
+
+        <p><strong>Location:</strong> <span id="areaName">Not detected</span></p>
+        <p><strong>Ward Number:</strong> <span id="wardNumber">Not available</span></p>
+        <p><strong>Municipality:</strong> Greater Hyderabad Municipal Corporation (GHMC)</p>
+    </section>
+
+    <section class="panel">
+        <h2>👨‍💼 Responsible Government Officers</h2>
+
+        <div id="officerList">
+            <p>Officer information will appear after verified area data is connected.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>🚧 Road Maintenance Department</h2>
+
+        <div id="roadDepartment">
+            <p>Responsible department information will be displayed here.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>📞 Contact Us</h2>
+
+        <p>For municipal complaints and assistance, use verified official contacts.</p>
+
+        <div id="contactDetails">
+            <p>Official contact information will be added after verification.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>CityPulse AI | Intelligent Urban Monitoring System</p>
+</footer>
+
+<script src="{{ url_for('static', filename='officers.js') }}"></script>
+
+</body>
+</html>

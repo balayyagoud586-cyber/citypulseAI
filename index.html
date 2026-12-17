@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CityPulse AI | Smart City Command Center</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>🌆 CityPulse AI</h1>
+        <p>Intelligent Urban Monitoring & Crisis Prediction System</p>
+    </div>
+
+    <div class="location">
+        📍 Hyderabad, Telangana
+        <button onclick="getLocation()">Find My Location</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="overview">
+        <h2>Smart City Overview</h2>
+        <p>Monitor urban infrastructure and environmental conditions.</p>
+    </section>
+
+    <!-- LIVE DATA -->
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+            <h3>🌤️ Weather</h3>
+            <h2 id="temperature">-- °C</h2>
+            <p>Temperature</p>
+            <p>Humidity: <span id="humidity">--</span>%</p>
+            <p>Wind: <span id="wind">--</span> km/h</p>
+        </div>
+
+        <div class="card">
+            <h3>🌫️ Air Quality</h3>
+            <h2 id="pm25">--</h2>
+            <p>PM2.5 (µg/m³)</p>
+            <p>PM10: <span id="pm10">--</span></p>
+        </div>
+
+        <div class="card">
+            <h3>🚦 Traffic</h3>
+            <h2 id="speed">-- km/h</h2>
+            <p>Current speed</p>
+            <p>Congestion: <span id="congestion">--</span>%</p>
+        </div>
+
+        <div class="card">
+            <h3>📢 Citizen Reports</h3>
+            <h2 id="reportCount">0</h2>
+            <p>Total reported problems</p>
+        </div>
+
+    </section>
+
+    <!-- MAP -->
+
+    <section class="panel">
+        <h2>📍 Live Smart City Map</h2>
+        <p id="locationStatus">Your location is not yet selected.</p>
+
+        <div id="map"></div>
+
+        <button onclick="getLocation()">
+            Find My Current Location
+        </button>
+    </section>
+
+    <!-- REPORT ISSUE -->
+
+    <section class="panel">
+
+        <h2>📢 Report a City Problem</h2>
+
+        <form id="reportForm">
+
+            <label>Problem Category</label>
+
+            <select name="category" required>
+                <option value="">Select a problem</option>
+                <option>Pothole</option>
+                <option>Damaged Road</option>
+                <option>Garbage</option>
+                <option>Waterlogging</option>
+                <option>Broken Streetlight</option>
+                <option>Water Leakage</option>
+            </select>
+
+            <label>Description</label>
+
+            <textarea name="description"
+                      placeholder="Describe the problem..."
+                      required></textarea>
+
+            <label>Upload Photo</label>
+
+            <input type="file"
+                   name="image"
+                   accept="image/png,image/jpeg,image/webp">
+
+            <input type="hidden" name="latitude" id="latitude">
+            <input type="hidden" name="longitude" id="longitude">
+
+            <button type="button" onclick="getLocation()">
+                Get Location
+            </button>
+
+            <button type="submit">
+                Submit Report
+            </button>
+
+        </form>
+
+        <p id="reportMessage"></p>
+
+    </section>
+
+    <!-- REPORT LIST -->
+
+    <section class="panel">
+        <h2>📋 Recent City Problems</h2>
+        <div id="reportsList">Loading reports...</div>
+    </section>
+
+</div>
+
+<footer>
+    <p>CityPulse AI | Smart City Monitoring Platform</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
